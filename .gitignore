@@ -1,0 +1,10 @@
+# Native build intermediates and debug symbols
+*.o
+*.obj
+*.exp
+*.lib
+*.pdb
+
+# OS/editor files
+.DS_Store
+*~
