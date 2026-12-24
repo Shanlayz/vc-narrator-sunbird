@@ -1,8 +1,26 @@
 # VC Narrator for Sunbird Phoenix
 
-A Windows x86-64 port of [Vencord's VcNarrator](https://github.com/Vendicated/Vencord/tree/main/src/plugins/vcNarrator), following the behavior and added options in the supplied [Yapfast port](https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/vc-narrator).
+**Windows x86-64** · JavaScript and C++ · Sunbird for Discord Phoenix
 
-The installable plugin is JavaScript. A small native DLL provides Windows SAPI text-to-speech because Sunbird's QuickJS sandbox has no speech-synthesis or general audio-playback API.
+Hear who joins or leaves your voice channel while Discord is in the background. VC Narrator uses Windows text-to-speech and can summarize a burst of arrivals as “4 people joined.”
+
+[Install](#install) · [Download v1.0.0](https://github.com/Shanlayz/vc-narrator-sunbird/releases/tag/v1.0.0) · [Report an issue](https://github.com/Shanlayz/vc-narrator-sunbird/issues) · [More Sunbird projects](https://github.com/Shanlayz/sunbird#projects-by-shanlayz)
+
+## Install
+
+> [!IMPORTANT]
+> The JavaScript plugin loads a native Windows speech helper. Native code runs outside the plugin sandbox. Only approve it if you trust the [helper source](native/vc_narrator_speech.cpp) and build.
+
+1. Open **Settings → Sunbird → Plugins → + URL** and paste:
+
+   ```text
+   https://raw.githubusercontent.com/Shanlayz/vc-narrator-sunbird/refs/tags/v1.0.0/vc-narrator.js
+   ```
+
+2. Enable **VC Narrator** and approve its native-code permission. Sunbird downloads the DLL and verifies its pinned SHA-256. If permission still appears missing, reload the plugin.
+3. Open the plugin settings and press **Test narrator**. Leave **Windows voice** empty for the default voice, or press **Copy installed voice names** and paste one exact name.
+
+For a file installation, download `vc-narrator.js` from the release and use **+ File**. Sunbird fetches the helper separately.
 
 ## Features
 
@@ -16,7 +34,7 @@ The installable plugin is JavaScript. A small native DLL provides Windows SAPI t
 - Example buttons and `/narrator-test`.
 - Uses existing READY/GUILD_CREATE voice states to avoid replaying every current participant as a new join.
 
-Stage channels and your own departure are silent. Camera and stream stops are not announced. The camera message is empty by default, matching the supplied Yapfast port.
+Stage channels and your own departure are silent. Camera and stream stops are not announced. The camera message is empty by default.
 
 ## Files
 
@@ -27,15 +45,9 @@ Stage channels and your own departure are silent. Camera and stream stops are no
 - `native/build.sh` and `native/build.ps1`: Linux cross-build and Windows MSVC build scripts.
 - `test/vc-narrator.test.js`: mocked Sunbird gateway/cache behavior tests.
 
-## Install
+## Permissions
 
-The download URL and SHA-256 are already configured for the `v1.0.0` release in [Shanlayz/vc-narrator-sunbird](https://github.com/Shanlayz/vc-narrator-sunbird).
-
-1. In Discord Phoenix, open **Settings → Sunbird → Plugins**, choose **+ File**, and install `vc-narrator.js`.
-2. Allow the plugin's native-code permission when Sunbird asks. If the console says the permission is still missing, reload the plugin after approving it.
-3. Open the plugin's settings and press **Test narrator**. Leave **Windows voice** empty for the default voice, or press **Copy installed voice names** and paste one exact name into that setting.
-
-Sunbird downloads `dist/vc-narrator-speech.dll` from the pinned GitHub release and verifies it before loading. The plugin declares only `gateway` and `native`. It does not request Discord API, HTTP, message-write, or gateway-send permissions. The DLL itself contains no networking or Discord session code. Native permission is still highly privileged, so only install a DLL you built or verified.
+The plugin declares `gateway` and `native`. The DLL uses Windows SAPI for speech. It contains no networking or Discord session code.
 
 ### Use your own helper build
 
@@ -86,8 +98,8 @@ If narration does not work, open **Settings → Sunbird → Console** and check 
 
 ## Attribution and license
 
-- Original Vencord plugin: **VcNarrator**, by **Ven**, GPL-3.0-or-later.
-- Supplied behavior reference and added options: **6gah/yapfast-plugin-ports**, GPL-3.0-or-later.
+- Original Vencord plugin: [VcNarrator](https://github.com/Vendicated/Vencord/tree/main/src/plugins/vcNarrator), by **Ven**, GPL-3.0-or-later.
+- Behavior reference and added options: [6gah/yapfast-plugin-ports](https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/vc-narrator), GPL-3.0-or-later.
 - Sunbird API: [sunbird-tools/sunbird](https://github.com/sunbird-tools/sunbird).
 
 This port is distributed under **GPL-3.0-or-later**. See `LICENSE`.
