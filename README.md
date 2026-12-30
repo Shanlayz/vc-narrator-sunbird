@@ -4,9 +4,11 @@
 
 Hear who joins or leaves your voice channel while Discord is in the background. VC Narrator uses Windows text-to-speech and can summarize a burst of arrivals as “4 people joined.”
 
-[Install](#install) · [Download v1.0.0](https://github.com/Shanlayz/vc-narrator-sunbird/releases/tag/v1.0.0) · [Report an issue](https://github.com/Shanlayz/vc-narrator-sunbird/issues) · [More Sunbird projects](https://github.com/Shanlayz/sunbird#projects-by-shanlayz)
+[Install](#install) · [Download v1.0.1](https://github.com/Shanlayz/vc-narrator-sunbird/releases/tag/v1.0.1) · [Report an issue](https://github.com/Shanlayz/vc-narrator-sunbird/issues) · [More Sunbird projects](https://github.com/Shanlayz/sunbird#projects-by-shanlayz)
 
 ## Install
+
+For updates, add `Shanlayz/sunbird-plugins` in **Sunbird → Plugin Catalog → Add Repository** and install VC Narrator there. The manual alternative is below. Version 1.0.1 uses numeric fields for volume, speed and burst size. Press Enter to save each edit.
 
 > [!IMPORTANT]
 > The JavaScript plugin loads a native Windows speech helper. Native code runs outside the plugin sandbox. Only approve it if you trust the [helper source](native/vc_narrator_speech.cpp) and build.
@@ -14,7 +16,7 @@ Hear who joins or leaves your voice channel while Discord is in the background. 
 1. Open **Settings → Sunbird → Plugins → + URL** and paste:
 
    ```text
-   https://raw.githubusercontent.com/Shanlayz/vc-narrator-sunbird/refs/tags/v1.0.0/vc-narrator.js
+   https://raw.githubusercontent.com/Shanlayz/vc-narrator-sunbird/refs/tags/v1.0.1/vc-narrator.js
    ```
 
 2. Enable **VC Narrator** and approve its native-code permission. Sunbird downloads the DLL and verifies its pinned SHA-256. If permission still appears missing, reload the plugin.

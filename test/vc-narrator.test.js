@@ -173,6 +173,16 @@ globalThis.__test = {
    };
 }
 
+test("numeric settings avoid native sliders and retain defaults", async () => {
+   const { settingsSchema } = await harness();
+   for (const [key, value] of Object.entries({ volume: 100, rate: 100, maxLines: 3 })) {
+      const field = settingsSchema[key];
+      assert.equal(field.type, "number");
+      assert.equal(field.default, value);
+      assert.ok(!("min" in field || "max" in field || "step" in field));
+   }
+});
+
 test("loads the helper and announces your join", async () => {
    const app = await harness();
    assert.equal(app.api.nativeLibrary, 7);
@@ -334,6 +344,14 @@ test("passes rate, volume, voice and UTF-8 text to the native helper", async () 
    const call = app.calls.find(call => call.method === "speak");
    assert.equal(call.id, 7);
    assert.equal(call.arg, "150\n40\nMicrosoft Test Voice\nAda 🎉");
+});
+
+test("out-of-range numeric fields stay within speech helper limits", async () => {
+   const app = await harness();
+   app.api.settings.rate = 999;
+   app.api.settings.volume = -20;
+   app.api.speak("Test");
+   assert.equal(app.calls.find(c => c.method === "speak").arg, "200\n0\n\nTest");
 });
 
 test("copies the installed Windows voice names", async () => {

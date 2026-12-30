@@ -1,5 +1,5 @@
 // @description Announces voice-channel activity with Windows text-to-speech
-// @version 1.0.0
+// @version 1.0.1
 // @author Ven, 6gah; Sunbird port
 // @platform windows-x86_64
 // @permissions gateway native
@@ -47,19 +47,13 @@ const schema = {
       default: "",
    },
    volume: {
-      type: "slider",
-      title: "Narrator volume",
-      min: 0,
-      max: 100,
-      step: 1,
+      type: "number",
+      title: "Narrator volume (0–100)",
       default: 100,
    },
    rate: {
-      type: "slider",
-      title: "Narrator speed (percent)",
-      min: 50,
-      max: 200,
-      step: 1,
+      type: "number",
+      title: "Narrator speed (50–200%)",
       default: 100,
    },
    test: {
@@ -156,12 +150,9 @@ Object.assign(schema, {
       default: "Someone",
    },
    maxLines: {
-      type: "slider",
-      title: "Most individual lines at once",
+      type: "number",
+      title: "Most individual lines at once (1–20)",
       description: "Larger bursts are collapsed into a count",
-      min: 1,
-      max: 20,
-      step: 1,
       default: 3,
    },
 });
